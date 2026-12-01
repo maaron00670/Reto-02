@@ -1,0 +1,6 @@
+Desarrollar un programa que pida por pantalla un tamaño de matriz (cuadrada) y rellene valores del 0 al 9 aleatorios.
+Además se deben solicitar unas coordenadas X e Y para localizar en dicho punto un pico, un valle o una meseta:
+
+- Pico: la coordenada es el valor más alto de los que lo rodean 
+- Valle: la coordenada es el valor más bajo de los que lo rodean
+- Meseta: la coordenada es el valor medio redondeado o al menos hay 3 números adyacentes iguales al dado.
