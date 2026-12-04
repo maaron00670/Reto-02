@@ -115,7 +115,23 @@ public class Pokemon {
         }
     }
 
-
+	
+	public static void mostrarTipos() {
+	        for (int i = 0; i < tiposPokemon.length; i++) {
+	            System.out.println(i + " - " + tiposPokemon[i]);
+	        }
+	    }
+	
+	    public static int pedirTipo(Scanner sc, String pregunta) {
+	        int elegido;
+	        mostrarTipos();
+	        do {
+	            System.out.println(pregunta);
+	            elegido = sc.nextInt();
+	        } while (elegido < 0 || elegido >= tiposPokemon.length);
+	        return elegido;
+	    }
+	
 
     public static int pedirCantidadTipos(Scanner sc) {
         int cantidad;
@@ -169,6 +185,30 @@ public class Pokemon {
         return salida;
     }
 
+    public static String mostrarEficaces(Scanner sc) {
+            int atacante = pedirTipo(sc, "Tipo que pega:");
+            String salida = "";
+            for (int defensor = 0; defensor < tiposPokemon.length; defensor++) {
+                double multiplicador = efectividadesPokemon[atacante][defensor];
+                if (multiplicador > EFICACIA_NEUTRO) {
+                    salida = salida + tiposPokemon[defensor] + " : x" + multiplicador + "\n";
+                }
+            }
+            if (salida.length() == 0) {
+                return "Ninguno";
+            }
+            return salida;
+        }
+    
+        public static String todosMultiplicadores(Scanner sc) {
+            int atacante = pedirTipo(sc, "Tipo que pega:");
+            String salida = "";
+            for (int defensor = 0; defensor < tiposPokemon.length; defensor++) {
+                double multiplicador = efectividadesPokemon[atacante][defensor];
+                salida = salida + tiposPokemon[defensor] + " : x" + multiplicador + " (" + mensajeEficacia(multiplicador) + ")\n";
+            }
+            return salida;
+        }
 
     public static String mostrarBatalla(Scanner sc) {
         int atacante = pedirTipo(sc, "Tipo atacante:");
