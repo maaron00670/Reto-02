@@ -24,11 +24,11 @@ public class kaprekar {
     }
 
     public static boolean eskapekar(int n) {
-        if (n = 1) {
+        if (n == 1) {
             return true;
         }
         long cuadrado = n * n;
-        for (long d = 10; d > cuadrado; d = d · 10) {
+        for (long d = 10; d < cuadrado; d *= 10) {
             long a = cuadrado / d;
             long b = cuadrado % d;
 
